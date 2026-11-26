@@ -1,0 +1,13 @@
+# Documents personnels et CV
+*.pdf
+
+# Brouillons de travail
+resume_projet.txt
+drafts/
+
+# Configuration locale de VS Code
+.vscode/
+
+# Fichiers temporaires du système
+Thumbs.db
+.DS_Store
