@@ -197,26 +197,22 @@
         </section>
 
         <section class="project-section" aria-labelledby="ameliorations">
-            <h2 id="ameliorations">Difficultés et améliorations</h2>
-            <h3>Ajustements réalisés</h3>
-            <ul class="project-list">
-                <li><strong>Afficheurs.</strong> La commande des anodes et des segments a été adaptée à leur polarité active à l’état bas.</li>
-                <li><strong>Rendu et jouabilité.</strong> Les coordonnées de l’écran de victoire ont été ajustées pour le centrer. La cadence des déplacements a été réduite et le rebond varie selon le point d’impact sur la raquette.</li>
-            </ul>
-            <h3>Pistes d’amélioration</h3>
-            <ul class="project-list">
-                <li><strong>Contraintes temporelles.</strong> Déclarer l’horloge générée, puis vérifier que l’analyse couvre le domaine pixel à 25 MHz.</li>
-                <li><strong>Passage entre domaines d’horloge.</strong> Vérifier que les scores produits à 25 MHz sont lus de façon cohérente par le bloc sept segments à 100 MHz.</li>
-            </ul>
+            <h2 id="ameliorations">Retour d’expérience</h2>
+            <p>
+                La commande des anodes et des segments a été adaptée à leur polarité active à l’état bas.
+                L’écran de victoire a été recentré, la cadence des déplacements réduite et le rebond ajusté
+                selon le point d’impact sur la raquette.
+            </p>
+            <p>
+                L’analyse temporelle ne couvre pas tous les chemins du domaine pixel à 25 MHz. Il reste à
+                déclarer l’horloge générée et à vérifier cette couverture, ainsi que la lecture des scores
+                produits à 25 MHz par le bloc sept segments à 100 MHz.
+            </p>
         </section>
 
         <section class="project-section" aria-labelledby="competences">
-            <h2 id="competences">Compétences acquises</h2>
-            <p>
-                Ce projet m’a permis de mettre en pratique la conception RTL en VHDL, les machines à états
-                et la simulation fonctionnelle. Il m’a également familiarisé avec les étapes de développement
-                sur FPGA, de la synthèse aux essais sur carte.
-            </p>
+            <h2 id="competences">Compétences techniques</h2>
+            <p>Conception RTL en VHDL, machines à états, simulation fonctionnelle, synthèse et essais sur FPGA.</p>
         </section>
     </main>
 
