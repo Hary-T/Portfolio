@@ -4,21 +4,23 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hary Tahiana ANDRIATORAKA | Portfolio</title>
+    <title>Hary Tahiana ANDRIATORAKA | Ingénieur logiciel embarqué</title>
 
-    <meta name="description" content="Portfolio de Hary Tahiana ANDRIATORAKA, ingénieur logiciel embarqué junior spécialisé en C/C++, Linux embarqué, ROS 2, NVIDIA Jetson et vision embarquée.">
+    <meta name="description" content="Hary Tahiana ANDRIATORAKA, ingénieur logiciel embarqué disponible pour un CDI. Projets de perception sur NVIDIA Jetson, de temps réel et de conception FPGA.">
 
+    <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600;700&family=Red+Hat+Text:wght@400;500;600&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/projects.css">
 </head>
 
 <body>
 
     <header class="site-header">
-        <nav class="navbar">
+        <nav class="navbar" aria-label="Navigation principale">
             <a href="index.html" class="logo">Hary Tahiana</a>
 
             <ul class="nav-links">
@@ -32,24 +34,22 @@
 
     <main>
 
-        <section class="hero">
+        <section class="hero" aria-labelledby="page-title">
             <div class="hero-content">
-                <p class="hero-label">Portfolio systèmes embarqués</p>
+                <p class="hero-label">Disponible pour un CDI</p>
 
-                <h1>Ingénieur logiciel embarqué junior</h1>
+                <h1 id="page-title">Ingénieur logiciel embarqué</h1>
 
                 <p class="hero-description">
-                    Diplômé d’un Master 2 Systèmes embarqués et systèmes intégrés à l’Université Bretagne Sud,
-                    avec une expérience en alternance au Lab-STICC sur des systèmes de perception embarquée temps réel.
+                    Diplômé d’un master en systèmes embarqués et systèmes intégrés à l’Université Bretagne Sud.
+                    J’ai travaillé au Lab-STICC sur le développement et l’intégration d’un système de perception
+                    embarqué sur NVIDIA Jetson.
                 </p>
 
                 <div class="hero-tags">
                     <span>C/C++</span>
                     <span>Linux embarqué</span>
                     <span>ROS 2</span>
-                    <span>NVIDIA Jetson</span>
-                    <span>TensorRT</span>
-                    <span>STM32</span>
                 </div>
 
                 <div class="hero-actions">
@@ -59,7 +59,7 @@
             </div>
 
             <div class="hero-image">
-                <img src="assets/img/profile.jpg" alt="Photo de profil de Hary Tahiana ANDRIATORAKA">
+                <img src="assets/img/profile.jpg" width="1122" height="1402" alt="Portrait de Hary Tahiana ANDRIATORAKA">
             </div>
         </section>
 
@@ -70,14 +70,19 @@
             </div>
 
             <p>
-                Je suis orienté vers le développement logiciel embarqué, l’intégration de capteurs,
-                la validation de systèmes temps réel et l’optimisation de performances sur plateformes Linux embarquées.
+                Je m’intéresse particulièrement au développement logiciel embarqué, à l’intégration matérielle
+                et logicielle ainsi qu’aux tests sur cible.
             </p>
 
             <p>
-                Pendant ma deuxième année de Master, j’ai travaillé au Lab-STICC sur le projet Handivoile,
-                avec une chaîne de perception combinant détection d’objets, suivi, association stéréo
-                et estimation de distance à partir d’une caméra stéréo.
+                Lors de mon alternance au Lab-STICC, j’ai travaillé sur le projet Handivoile. Il s’agissait
+                notamment de détecter et de suivre des objets en environnement maritime, puis d’estimer leur
+                distance à partir des images d’une caméra stéréo.
+            </p>
+
+            <p>
+                Mes projets universitaires m’ont aussi permis de travailler sur les microcontrôleurs,
+                les systèmes temps réel et la conception numérique sur FPGA.
             </p>
         </section>
 
@@ -89,23 +94,33 @@
 
             <div class="skills-grid">
                 <article class="card">
-                    <h3>Développement embarqué</h3>
-                    <p>C, C++, Python, Linux, intégration de modules logiciels et structuration de projets techniques.</p>
+                    <h3>Logiciel embarqué</h3>
+                    <p>Développement et intégration de modules en C, C++ et Python sous Linux embarqué.</p>
                 </article>
 
                 <article class="card">
-                    <h3>ROS 2 & middleware</h3>
-                    <p>Développement de nœuds, publication de topics, messages personnalisés et visualisation des données.</p>
+                    <h3>Robotique et ROS 2</h3>
+                    <p>Développement de nœuds, publication sur des topics, messages personnalisés et visualisation des données.</p>
                 </article>
 
                 <article class="card">
-                    <h3>IA embarquée & vision</h3>
-                    <p>YOLO, TensorRT, OpenCV, DeepStream, GStreamer, traitement vidéo et estimation de distance.</p>
+                    <h3>IA embarquée et vision</h3>
+                    <p>Détection et suivi d’objets, vision stéréo et inférence embarquée avec YOLO et TensorRT.</p>
                 </article>
 
                 <article class="card">
-                    <h3>Temps réel & microcontrôleurs</h3>
-                    <p>STM32, FreeRTOS, tâches, files de messages, mutex et synchronisation dans un contexte académique.</p>
+                    <h3>Microcontrôleurs et RTOS</h3>
+                    <p>Travaux universitaires sur STM32 et FreeRTOS. Gestion des tâches, files de messages et synchronisation par mutex.</p>
+                </article>
+
+                <article class="card">
+                    <h3>FPGA et conception numérique</h3>
+                    <p>Conception RTL en VHDL, machines à états, simulation et synthèse sous Vivado sur FPGA Artix-7.</p>
+                </article>
+
+                <article class="card">
+                    <h3>Intégration et validation</h3>
+                    <p>Intégration de capteurs et de modules logiciels, essais sur cible et vérification des résultats.</p>
                 </article>
             </div>
         </section>
@@ -119,9 +134,10 @@
             <div class="projects-grid">
                 <article class="project-card">
                     <h3>Perception stéréo embarquée</h3>
+                    <p class="project-card-category">Alternance · Lab-STICC</p>
                     <p>
-                        Pipeline de détection, association gauche/droite et estimation de distance
-                        pour des objets maritimes à partir d’une caméra stéréo.
+                        Pour Handivoile, association des objets entre les vues gauche et droite d’une caméra stéréo,
+                        puis estimation de leur distance par triangulation.
                     </p>
                     <div class="project-tags">
                         <span>ROS 2</span>
@@ -133,9 +149,10 @@
 
                 <article class="project-card">
                     <h3>Pipeline DeepStream / TensorRT</h3>
+                    <p class="project-card-category">Alternance · Lab-STICC</p>
                     <p>
-                        Intégration d’un pipeline vidéo temps réel avec inférence optimisée,
-                        suivi d’objets et export de données exploitables côté ROS 2.
+                        Volet vidéo de Handivoile sur NVIDIA Jetson. Le pipeline détecte et suit les objets,
+                        puis transmet les données à ROS 2. Les essais ont été menés sur des enregistrements stéréo.
                     </p>
                     <div class="project-tags">
                         <span>DeepStream</span>
@@ -147,6 +164,7 @@
 
                 <article class="project-card">
                     <h3>STM32 / FreeRTOS</h3>
+                    <p class="project-card-category">Projet universitaire</p>
                     <p>
                         Mise en pratique des bases du temps réel embarqué :
                         tâches, synchronisation, échanges de données et périphériques.
@@ -157,6 +175,29 @@
                         <span>C</span>
                     </div>
                 </article>
+
+                <article class="project-card project-card--featured">
+                    <img class="project-card-image" src="assets/projects/pong-fpga/jeu-deux-balles.webp"
+                        width="481" height="306" loading="lazy" decoding="async"
+                        alt="Deux balles, deux raquettes et les scores du Pong sur un écran VGA">
+                    <h3>Jeu Pong sur FPGA</h3>
+                    <p class="project-card-category">Projet universitaire · 2025</p>
+                    <p>
+                        Réalisation d’un jeu Pong à deux joueurs en VHDL sur une carte Basys 3. Développement
+                        du contrôleur VGA, de la logique de jeu, de la gestion des collisions et de l’affichage
+                        des scores. Synthèse sous Vivado et validation sur carte.
+                    </p>
+                    <div class="project-tags">
+                        <span>VHDL</span>
+                        <span>FPGA</span>
+                        <span>RTL</span>
+                        <span>FSM</span>
+                        <span>Vivado</span>
+                        <span>VGA</span>
+                        <span>Artix-7</span>
+                    </div>
+                    <a class="project-card-link" href="projects/pong-fpga.html">Découvrir le projet <span aria-hidden="true">→</span></a>
+                </article>
             </div>
         </section>
 
@@ -165,11 +206,6 @@
                 <p class="section-label">Contact</p>
                 <h2>Échanger</h2>
             </div>
-
-            <p>
-                Je suis ouvert à des opportunités en logiciel embarqué, systèmes embarqués,
-                intégration capteurs, ROS 2 et IA embarquée.
-            </p>
 
             <ul class="contact-list">
                 <li>Email : <a href="mailto:andriatorakahary@gmail.com">andriatorakahary@gmail.com</a></li>

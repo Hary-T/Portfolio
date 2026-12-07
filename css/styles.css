@@ -179,6 +179,7 @@ h3 {
 .hero-image img {
     width: 100%;
     max-width: 320px;
+    height: auto;
     border-radius: 28px;
     box-shadow: var(--shadow);
     display: block;
@@ -189,6 +190,10 @@ h3 {
     max-width: var(--max-width);
     margin: 0 auto;
     padding: 56px 24px;
+}
+
+.section[id] {
+    scroll-margin-top: 64px;
 }
 
 .section-header {
@@ -235,6 +240,10 @@ h3 {
 }
 
 @media (max-width: 800px) {
+    .section[id] {
+        scroll-margin-top: 128px;
+    }
+
     .navbar {
         align-items: flex-start;
         gap: 16px;
@@ -258,5 +267,15 @@ h3 {
     .skills-grid,
     .projects-grid {
         grid-template-columns: 1fr;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .btn:hover {
+        transform: none;
     }
 }

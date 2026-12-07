@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jeu Pong sur FPGA | Hary Tahiana</title>
+    <meta name="description" content="Jeu Pong à deux joueurs en VHDL sur Basys 3. Contrôleur VGA, logique de jeu, résultats de synthèse Vivado et essais sur carte.">
+
+    <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600;700&family=Red+Hat+Text:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/projects.css">
+</head>
+
+<body>
+    <header class="site-header">
+        <nav class="navbar" aria-label="Navigation principale">
+            <a href="../index.html" class="logo">Hary Tahiana</a>
+            <ul class="nav-links">
+                <li><a href="../index.html#about">À propos</a></li>
+                <li><a href="../index.html#skills">Compétences</a></li>
+                <li><a href="../index.html#projects">Projets</a></li>
+                <li><a href="../index.html#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="project-detail">
+        <a class="project-back" href="../index.html#projects"><span aria-hidden="true">←</span> Retour au portfolio</a>
+
+        <header class="project-hero">
+            <div class="project-intro">
+                <p class="project-context">Projet universitaire · 2025</p>
+                <h1>Jeu Pong sur FPGA</h1>
+                <p class="project-summary">
+                    Réalisation d’un jeu Pong à deux joueurs en VHDL sur une carte Digilent Basys 3 équipée
+                    d’un FPGA Artix-7. Le circuit assure la logique de jeu, la gestion des collisions et
+                    l’affichage vidéo VGA.
+                </p>
+            </div>
+            <figure class="project-hero-figure">
+                <img src="../assets/projects/pong-fpga/jeu-deux-balles.webp" width="481" height="306"
+                    alt="Terrain de Pong avec une balle claire et une balle rouge, deux raquettes et les scores">
+                <figcaption>Partie à deux balles sur moniteur VGA.</figcaption>
+            </figure>
+        </header>
+
+        <dl class="project-metrics" aria-label="Chiffres clés du projet">
+            <div>
+                <dt>Horloge système</dt>
+                <dd>100 MHz</dd>
+            </div>
+            <div>
+                <dt>Horloge pixel</dt>
+                <dd>25 MHz</dd>
+            </div>
+            <div>
+                <dt>Résolution VGA</dt>
+                <dd>640 × 480</dd>
+            </div>
+            <div>
+                <dt>Utilisation des LUT</dt>
+                <dd>13,77 %</dd>
+            </div>
+        </dl>
+
+        <section class="project-section" aria-labelledby="contexte">
+            <h2 id="contexte">Contexte et objectifs</h2>
+            <p>
+                Ce projet a été réalisé en Master 1 à l’Université Bretagne Sud. L’objectif initial était de
+                concevoir un contrôleur VGA en VHDL à partir de l’horloge de la Basys 3. Ce contrôleur a ensuite
+                été utilisé pour réaliser un jeu Pong à deux joueurs.
+            </p>
+        </section>
+
+        <section class="project-section" aria-labelledby="architecture">
+            <h2 id="architecture">Architecture fonctionnelle</h2>
+            <p>
+                Le diviseur et l’affichage sept segments utilisent l’horloge de 100 MHz. La synchronisation VGA,
+                la logique de jeu et le rendu utilisent l’horloge de 25 MHz. Les scores passent du domaine à 25 MHz
+                vers celui à 100 MHz pour l’affichage sur la carte.
+            </p>
+            <figure class="project-diagram">
+                <img src="../assets/projects/pong-fpga/architecture.svg" width="760" height="612" loading="lazy" decoding="async"
+                    alt="L’horloge de 100 MHz alimente le diviseur et l’afficheur. À 25 MHz, la synchronisation et la logique de jeu alimentent le rendu VGA. Les scores passent vers le bloc sept segments.">
+                <figcaption>
+                    <a href="../assets/projects/pong-fpga/architecture.svg">Voir le schéma en grand</a>
+                </figcaption>
+            </figure>
+        </section>
+
+        <section class="project-section" aria-labelledby="fonctionnement">
+            <h2 id="fonctionnement">Fonctionnement du système</h2>
+
+            <div class="project-module-grid">
+                <div>
+                    <h3>Horloge et balayage VGA</h3>
+                    <p>
+                        <code>clk_div</code> divise l’horloge par quatre à l’aide d’un compteur à deux bits.
+                        <code>vga_sync</code> compte 800 cycles par ligne et 525 lignes par trame. Il fournit les
+                        coordonnées du pixel, le signal de zone visible et les impulsions <code>HSYNC</code> et
+                        <code>VSYNC</code> actives à l’état bas.
+                    </p>
+                </div>
+                <div>
+                    <h3>Machine à états et collisions</h3>
+                    <p>
+                        <code>game_logic</code> gère l’initialisation, le jeu, la pause et la fin de partie. En jeu,
+                        les positions sont mises à jour environ 60 fois par seconde. Une balle rebondit en haut et
+                        en bas du terrain. Sur une raquette, le point d’impact modifie sa direction. Une sortie
+                        latérale donne un point à l’adversaire, puis la balle est relancée. La seconde balle suit
+                        sa propre trajectoire.
+                    </p>
+                </div>
+                <div>
+                    <h3>Rendu et écran de victoire</h3>
+                    <p>
+                        <code>vga_display</code> utilise les coordonnées du pixel et l’état du jeu pour dessiner
+                        le terrain, les raquettes, les balles et les scores. Quand un joueur atteint dix points,
+                        le jeu se fige et le message « You Won » s’affiche dans sa couleur.
+                    </p>
+                </div>
+                <div>
+                    <h3>Affichage du score sur la carte</h3>
+                    <p>
+                        <code>score_display</code> allume tour à tour le chiffre de gauche et celui de droite.
+                        Il décode les chiffres de 0 à 9 et pilote les segments et les anodes à l’état bas.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section class="project-section" aria-labelledby="validation">
+            <h2 id="validation">Validation et résultats</h2>
+            <p>
+                Deux bancs de test ont servi à observer l’horloge divisée et le balayage VGA dans Vivado.
+                Les essais sur la Basys 3 et un moniteur VGA ont vérifié le mode deux balles, l’affichage du score
+                pendant la partie et l’écran de victoire.
+            </p>
+
+            <div class="project-gallery">
+                <figure>
+                    <img src="../assets/projects/pong-fpga/jeu-deux-balles.webp" width="481" height="306" loading="lazy" decoding="async"
+                        alt="Balle claire en bas à gauche et balle rouge au centre du terrain de Pong">
+                    <figcaption><strong>Jeu à deux balles.</strong> La balle rouge est activée par un interrupteur.</figcaption>
+                </figure>
+                <figure>
+                    <img src="../assets/projects/pong-fpga/score-basys3.webp" width="842" height="663" loading="lazy" decoding="async"
+                        alt="Basys 3 avec câble VGA et deux chiffres rouges allumés sur les afficheurs">
+                    <figcaption><strong>Score sur la Basys 3.</strong> Les deux chiffres aux extrémités affichent les scores.</figcaption>
+                </figure>
+                <figure>
+                    <img src="../assets/projects/pong-fpga/ecran-victoire.webp" width="581" height="310" loading="lazy" decoding="async"
+                        alt="Message vert You Won affiché sur le moniteur VGA">
+                    <figcaption><strong>Écran de victoire.</strong> Le vert indique que le joueur de gauche a gagné.</figcaption>
+                </figure>
+                <figure class="project-gallery-wide">
+                    <img src="../assets/projects/pong-fpga/simulation-vga.png" width="1257" height="257" loading="lazy" decoding="async"
+                        alt="Chronogramme Vivado où pixel_x passe de 799 à 0 et pixel_y de 0 à 1 au changement de ligne">
+                    <figcaption>
+                        <strong>Simulation VGA.</strong> Le compteur horizontal revient à zéro et le compteur vertical avance
+                        d’une ligne.
+                        <a href="../assets/projects/pong-fpga/simulation-vga.png">Voir le chronogramme en grand</a>
+                    </figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <section class="project-section" aria-labelledby="ressources">
+            <h2 id="ressources">Utilisation des ressources FPGA</h2>
+            <div class="project-meter">
+                <div class="project-meter-heading">
+                    <label for="lut-usage">Occupation des LUT</label>
+                    <span>2 864 sur 20 800 · <strong>13,77 %</strong></span>
+                </div>
+                <meter id="lut-usage" min="0" max="20800" value="2864">2 864 sur 20 800</meter>
+            </div>
+
+            <table class="project-results">
+                <caption>Ressources et fréquence de rafraîchissement</caption>
+                <tbody>
+                    <tr><th scope="row">Registres</th><td>471</td></tr>
+                    <tr><th scope="row">DSP</th><td>14</td></tr>
+                    <tr><th scope="row">BRAM</th><td>0</td></tr>
+                    <tr><th scope="row">Rafraîchissement VGA calculé</th><td>≈ 59,52 Hz</td></tr>
+                </tbody>
+            </table>
+
+            <p class="project-note">
+                Les chiffres d’occupation viennent du rapport de synthèse Vivado d’origine. La fréquence VGA
+                est calculée en divisant 25 MHz par 800 cycles et 525 lignes. L’analyse temporelle archivée ne
+                couvre pas tous les chemins du domaine pixel.
+            </p>
+        </section>
+
+        <section class="project-section" aria-labelledby="ameliorations">
+            <h2 id="ameliorations">Difficultés et améliorations</h2>
+            <h3>Ajustements réalisés</h3>
+            <ul class="project-list">
+                <li><strong>Afficheurs.</strong> La commande des anodes et des segments a été adaptée à leur polarité active à l’état bas.</li>
+                <li><strong>Rendu et jouabilité.</strong> Les coordonnées de l’écran de victoire ont été ajustées pour le centrer. La cadence des déplacements a été réduite et le rebond varie selon le point d’impact sur la raquette.</li>
+            </ul>
+            <h3>Pistes d’amélioration</h3>
+            <ul class="project-list">
+                <li><strong>Contraintes temporelles.</strong> Déclarer l’horloge générée, puis vérifier que l’analyse couvre le domaine pixel à 25 MHz.</li>
+                <li><strong>Passage entre domaines d’horloge.</strong> Vérifier que les scores produits à 25 MHz sont lus de façon cohérente par le bloc sept segments à 100 MHz.</li>
+            </ul>
+        </section>
+
+        <section class="project-section" aria-labelledby="competences">
+            <h2 id="competences">Compétences acquises</h2>
+            <p>
+                Ce projet m’a permis de mettre en pratique la conception RTL en VHDL, les machines à états
+                et la simulation fonctionnelle. Il m’a également familiarisé avec les étapes de développement
+                sur FPGA, de la synthèse aux essais sur carte.
+            </p>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p>© 2026 Hary Tahiana ANDRIATORAKA</p>
+    </footer>
+</body>
+
+</html>
