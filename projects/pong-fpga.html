@@ -70,9 +70,8 @@
         <section class="project-section" aria-labelledby="contexte">
             <h2 id="contexte">Contexte et objectifs</h2>
             <p>
-                Ce projet a été réalisé en Master 1 à l’Université Bretagne Sud. L’objectif initial était de
-                concevoir un contrôleur VGA en VHDL à partir de l’horloge de la Basys 3. Ce contrôleur a ensuite
-                été utilisé pour réaliser un jeu Pong à deux joueurs.
+                L’objectif initial était de concevoir un contrôleur VGA en VHDL à partir de l’horloge de la Basys 3.
+                Ce contrôleur a ensuite été utilisé pour réaliser un jeu Pong à deux joueurs.
             </p>
         </section>
 
@@ -197,16 +196,11 @@
         </section>
 
         <section class="project-section" aria-labelledby="ameliorations">
-            <h2 id="ameliorations">Retour d’expérience</h2>
+            <h2 id="ameliorations">Ajustements techniques</h2>
             <p>
                 La commande des anodes et des segments a été adaptée à leur polarité active à l’état bas.
                 L’écran de victoire a été recentré, la cadence des déplacements réduite et le rebond ajusté
                 selon le point d’impact sur la raquette.
-            </p>
-            <p>
-                L’analyse temporelle ne couvre pas tous les chemins du domaine pixel à 25 MHz. Il reste à
-                déclarer l’horloge générée et à vérifier cette couverture, ainsi que la lecture des scores
-                produits à 25 MHz par le bloc sept segments à 100 MHz.
             </p>
         </section>
 

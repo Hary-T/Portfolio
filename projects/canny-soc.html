@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Accélération du filtre Canny sur SoC | Hary Tahiana</title>
+    <meta name="description" content="Projet Canny sur Kria KV260 : mesures CPU, synthèse HLS, cosimulation C/RTL et intégration de l’accélérateur via AXI DMA.">
+
+    <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600;700&family=Red+Hat+Text:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/projects.css">
+</head>
+
+<body>
+    <header class="site-header">
+        <nav class="navbar" aria-label="Navigation principale">
+            <a href="../index.html" class="logo">Hary Tahiana</a>
+            <ul class="nav-links">
+                <li><a href="../index.html#about">À propos</a></li>
+                <li><a href="../index.html#skills">Compétences</a></li>
+                <li><a href="../index.html#projects">Projets</a></li>
+                <li><a href="../index.html#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="project-detail">
+        <a class="project-back" href="../index.html#projects"><span aria-hidden="true">←</span> Retour au portfolio</a>
+
+        <header class="project-hero">
+            <div class="project-intro">
+                <p class="project-context">Projet universitaire · 2025</p>
+                <h1>Accélération du filtre Canny sur SoC</h1>
+                <p class="project-summary">
+                    Implémentation et accélération matérielle d’un algorithme de détection de contours sur une carte
+                    Kria KV260. Le projet associe l’optimisation logicielle sur processeur ARM Cortex-A53, la synthèse
+                    HLS et l’intégration d’un accélérateur FPGA via AXI DMA.
+                </p>
+            </div>
+        </header>
+
+        <dl class="project-metrics" aria-label="Chiffres clés du projet">
+            <div><dt>Temps CPU optimisé</dt><dd>91,72 ms</dd></div>
+            <div><dt>Latence HLS pipelinée estimée</dt><dd>1,57 ms</dd></div>
+            <div><dt>Fréquence cible HLS</dt><dd>200 MHz</dd></div>
+            <div><dt>Gain sur la latence HLS maximale</dt><dd>≈ ×12</dd></div>
+        </dl>
+
+        <section class="project-section" aria-labelledby="contexte">
+            <h2 id="contexte">Contexte et objectifs</h2>
+            <p>
+                Réalisé en binôme, ce projet porte sur l’accélération d’un traitement d’image sur une architecture
+                hybride ARM/FPGA. À partir d’une implémentation de référence en C, plusieurs optimisations
+                logicielles et matérielles ont été étudiées sur la Kria KV260.
+            </p>
+        </section>
+
+        <section class="project-section" aria-labelledby="filtre">
+            <h2 id="filtre">Fonctionnement du filtre Canny</h2>
+            <p>
+                Le filtre Canny extrait les contours d’une image. Le traitement comprend une conversion en niveaux
+                de gris, un filtrage gaussien 5 × 5, le calcul du gradient par l’opérateur de Sobel, la suppression
+                des non-maxima et un seuillage par hystérésis.
+            </p>
+        </section>
+
+        <section class="project-section" aria-labelledby="cpu">
+            <h2 id="cpu">Optimisation logicielle sur Cortex-A53</h2>
+            <p>
+                Deux parcours de l’image ont été comparés. Le <em>slicing</em> balaie l’image ligne par ligne,
+                tandis que le <em>tiling</em> organise le traitement par blocs.
+            </p>
+            <p>
+                Le TCF Profiler dans Vitis a identifié le filtrage gaussien et le calcul du gradient de Sobel
+                parmi les opérations les plus coûteuses. Dans la campagne CPU du rapport, le tiling compilé
+                avec <code>-O3</code> atteint 91,72 ms.
+            </p>
+            <div class="project-comparison" role="group" aria-labelledby="cpu-chart">
+                <p id="cpu-chart">Temps de traitement de la campagne CPU du rapport. Échelle commune de 0 à 1&nbsp;300 ms.</p>
+                <div class="project-meter">
+                    <div class="project-meter-heading"><label for="slicing-o0">Slicing <code>-O0</code></label><span>1&nbsp;242,14 ms</span></div>
+                    <meter id="slicing-o0" min="0" max="1300" value="1242.13769" aria-valuetext="1 242,14 millisecondes">1 242,14 ms</meter>
+                </div>
+                <div class="project-meter">
+                    <div class="project-meter-heading"><label for="slicing-o3">Slicing <code>-O3</code></label><span>155,53 ms</span></div>
+                    <meter id="slicing-o3" min="0" max="1300" value="155.53388" aria-valuetext="155,53 millisecondes">155,53 ms</meter>
+                </div>
+                <div class="project-meter">
+                    <div class="project-meter-heading"><label for="tiling-o0">Tiling <code>-O0</code></label><span>1&nbsp;291,77 ms</span></div>
+                    <meter id="tiling-o0" min="0" max="1300" value="1291.76899" aria-valuetext="1 291,77 millisecondes">1 291,77 ms</meter>
+                </div>
+                <div class="project-meter">
+                    <div class="project-meter-heading"><label for="tiling-o3">Tiling <code>-O3</code></label><span>91,72 ms</span></div>
+                    <meter id="tiling-o3" min="0" max="1300" value="91.72282" aria-valuetext="91,72 millisecondes">91,72 ms</meter>
+                </div>
+            </div>
+        </section>
+
+        <section class="project-section" aria-labelledby="hls">
+            <h2 id="hls">Accélération matérielle avec HLS</h2>
+            <p>
+                Le traitement Canny a été porté vers la logique programmable par synthèse de haut niveau (HLS).
+                La boucle de balayage pipelinée atteint un intervalle d’initiation d’un cycle (II = 1).
+                À la fréquence cible de 200 MHz, la latence maximale estimée du cœur passe de 18,84 ms à 1,57 ms
+                (313&nbsp;967 cycles), soit une réduction d’environ 92&nbsp;%.
+            </p>
+            <div class="project-comparison" role="group" aria-labelledby="hls-chart">
+                <p id="hls-chart">Latences maximales estimées pour le cœur seul à 200 MHz. Échelle commune de 0 à 20 ms.</p>
+                <div class="project-meter">
+                    <div class="project-meter-heading"><label for="hls-naive">Version naïve</label><span>18,842 ms</span></div>
+                    <meter id="hls-naive" min="0" max="20" value="18.842225" aria-valuetext="18,842 millisecondes">18,842 ms</meter>
+                </div>
+                <div class="project-meter">
+                    <div class="project-meter-heading"><label for="hls-pipeline">Version pipelinée</label><span>1,570 ms</span></div>
+                    <meter id="hls-pipeline" min="0" max="20" value="1.569835" aria-valuetext="1,570 milliseconde">1,570 ms</meter>
+                </div>
+            </div>
+
+            <table class="project-results">
+                <caption>Ressources estimées pour l’IP seule, d’après les sommaires de synthèse HLS</caption>
+                <thead>
+                    <tr><th scope="col">Ressource</th><th scope="col">Naïve</th><th scope="col">Pipelinée</th></tr>
+                </thead>
+                <tbody>
+                    <tr><th scope="row">LUT</th><td>2&nbsp;379</td><td>3&nbsp;064</td></tr>
+                    <tr><th scope="row">FF</th><td>1&nbsp;477</td><td>2&nbsp;486</td></tr>
+                    <tr><th scope="row">DSP</th><td>1</td><td>1</td></tr>
+                    <tr><th scope="row">BRAM</th><td>0</td><td>0</td></tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section class="project-section" aria-labelledby="architecture">
+            <h2 id="architecture">Architecture matérielle et logicielle</h2>
+            <p>
+                Sur le Zynq UltraScale+ de la Kria KV260, le Cortex-A53 pilote l’application et le cœur Canny
+                exécute le traitement dans la logique programmable.
+            </p>
+            <p>
+                Le processeur configure le DMA et le cœur via AXI4-Lite. Le DMA lit l’image en DDR via AXI4,
+                l’envoie au cœur en AXI4-Stream (MM2S), puis réécrit les contours en DDR (S2MM). Le logiciel
+                nettoie le cache du tampon source avant le transfert et invalide celui de sortie avant la lecture.
+                Dans le design intégré, le cœur et le DMA fonctionnent à environ 100 MHz.
+            </p>
+            <figure class="project-diagram">
+                <img src="../assets/projects/canny-soc/architecture-ps-pl.svg" width="1000" height="630"
+                    loading="lazy" decoding="async"
+                    alt="Le Cortex-A53 commande le DMA et l’IP Canny via AXI. Le DMA lit l’image en DDR, alimente l’IP par MM2S et écrit les contours en DDR par S2MM. Le chronométrage utilise le compteur système ARM.">
+                <figcaption><a href="../assets/projects/canny-soc/architecture-ps-pl.svg">Voir le schéma en grand</a></figcaption>
+            </figure>
+        </section>
+
+        <section class="project-section" aria-labelledby="validation">
+            <h2 id="validation">Intégration et validation</h2>
+            <p>
+                La cosimulation C/RTL a vérifié le cœur Canny sur le jeu d’essai utilisé. Le cœur a ensuite été
+                intégré dans un design Vivado associant le processeur ARM, l’accélérateur HLS et le contrôleur AXI DMA.
+            </p>
+            <p>
+                Le traitement a été exécuté sur la Kria KV260. Le DMA a transféré les images depuis la DDR et
+                y a écrit les résultats. La comparaison sur carte avec la référence logicielle a montré des écarts.
+            </p>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p>© 2026 Hary Tahiana ANDRIATORAKA</p>
+    </footer>
+</body>
+
+</html>

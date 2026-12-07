@@ -19,6 +19,7 @@ Diplômé d'un Master Systèmes embarqués et systèmes intégrés à l'Universi
 - Pipeline DeepStream / TensorRT — Handivoile
 - STM32 / FreeRTOS
 - [Jeu Pong sur FPGA](projects/pong-fpga.html)
+- [Accélération du filtre Canny sur SoC](projects/canny-soc.html)
 
 ## Arborescence
 

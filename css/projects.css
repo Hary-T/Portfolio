@@ -246,6 +246,10 @@
     margin: 20px 0 24px;
 }
 
+.project-comparison .project-meter {
+    margin: 0 0 12px;
+}
+
 .project-meter-heading {
     display: flex;
     flex-wrap: wrap;
@@ -306,6 +310,11 @@
     padding-inline-end: 12px;
     text-align: left;
     font-weight: 600;
+}
+
+.project-results thead th:not(:first-child) {
+    padding-inline-end: 0;
+    text-align: right;
 }
 
 .project-results td {
