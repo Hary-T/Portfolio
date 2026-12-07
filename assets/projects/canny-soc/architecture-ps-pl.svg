@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="630" viewBox="0 0 1000 630" role="img" aria-labelledby="titre description">
+  <title id="titre">Architecture PS et PL du filtre Canny sur Kria KV260</title>
+  <desc id="description">Le Cortex-A53 pilote l’IP Canny et l’AXI DMA par leurs registres. Le DMA échange avec la DDR par AXI4 via HP0. Il lit l’image puis l’envoie à l’IP sur MM2S. S2MM reçoit les contours et les écrit en DDR. Le banc lit le compteur ARM et ne lit pas l’AXI Timer présent dans le bloc matériel.</desc>
+  <defs>
+    <marker id="arrow-control" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#1d4ed8"/></marker>
+    <marker id="arrow-data" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#0f766e"/></marker>
+    <marker id="arrow-measure" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#475569"/></marker>
+  </defs>
+  <style>
+    text { font-family: system-ui, sans-serif; fill: #0f172a; }
+    .panel { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.5; }
+    .panel-title { font-size: 15px; font-weight: 700; fill: #475569; }
+    .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.5; }
+    .title { font-size: 18px; font-weight: 700; text-anchor: middle; }
+    .subtitle { font-size: 13px; fill: #475569; text-anchor: middle; }
+    .label { font-size: 13px; font-weight: 600; }
+    .control, .data, .measure { fill: none; stroke-width: 2.5; stroke-linejoin: round; }
+    .control { stroke: #1d4ed8; stroke-dasharray: 6 4; }
+    .data { stroke: #0f766e; }
+    .measure { stroke: #475569; stroke-dasharray: 2 4; }
+  </style>
+  <rect width="1000" height="630" fill="#fff"/>
+  <rect class="panel" x="30" y="58" width="326" height="353" rx="18"/>
+  <rect class="panel" x="388" y="58" width="582" height="353" rx="18"/>
+  <text class="panel-title" x="50" y="87">PS · Zynq UltraScale+ MPSoC</text>
+  <text class="panel-title" x="410" y="87">PL · logique programmable, ≈ 100 MHz dans le XSA</text>
+  <path class="control" d="M301 153H438" marker-end="url(#arrow-control)"/>
+  <text class="label" x="368" y="139" text-anchor="middle">HPM0</text>
+  <path class="control" d="M657 153H746" marker-end="url(#arrow-control)"/>
+  <path class="control" d="M695 153V246H572V298" marker-end="url(#arrow-control)"/>
+  <path class="control" d="M695 246H860V298" marker-end="url(#arrow-control)"/>
+  <circle cx="695" cy="153" r="3.5" fill="#1d4ed8"/>
+  <circle cx="695" cy="246" r="3.5" fill="#1d4ed8"/>
+  <text class="label" x="710" y="232">AXI4-Lite</text>
+  <path class="measure" d="M180 190V270" marker-end="url(#arrow-measure)"/>
+  <text class="label" x="192" y="238">XTime_GetTime</text>
+  <path class="data" d="M171 462V438H572V390" marker-start="url(#arrow-data)" marker-end="url(#arrow-data)"/>
+  <text class="label" x="375" y="429" text-anchor="middle">AXI4 mémoire · port HP0 FPD</text>
+  <path class="data" d="M653 326H769" marker-end="url(#arrow-data)"/>
+  <path class="data" d="M769 364H653" marker-end="url(#arrow-data)"/>
+  <text class="label" x="711" y="318" text-anchor="middle">MM2S</text>
+  <text class="label" x="711" y="386" text-anchor="middle">S2MM</text>
+  <rect class="box" x="59" y="113" width="242" height="77" rx="11"/>
+  <text class="title" x="180" y="145">ARM Cortex-A53</text>
+  <text class="subtitle" x="180" y="166">Application bare metal</text>
+  <rect class="box" x="59" y="270" width="242" height="82" rx="11"/>
+  <text class="title" x="180" y="304">Compteur système ARM</text>
+  <text class="subtitle" x="180" y="327">CNTPCT_EL0 · ≈ 100 MHz</text>
+  <rect class="box" x="438" y="113" width="219" height="77" rx="11"/>
+  <text class="title" x="547" y="145">Interconnexion AXI</text>
+  <text class="subtitle" x="547" y="166">Registres de commande</text>
+  <rect class="box" x="746" y="113" width="180" height="77" rx="11"/>
+  <text class="title" x="836" y="145">AXI Timer</text>
+  <text class="subtitle" x="836" y="166">Présent dans le design</text>
+  <rect class="box" x="490" y="298" width="163" height="92" rx="11"/>
+  <text class="title" x="572" y="341">AXI DMA</text>
+  <text class="subtitle" x="572" y="363">Mode simple</text>
+  <rect class="box" x="769" y="298" width="182" height="92" rx="11"/>
+  <text class="title" x="860" y="341">IP Canny</text>
+  <text class="subtitle" x="860" y="363">Noyau C++ synthétisé</text>
+  <rect class="box" x="59" y="462" width="224" height="74" rx="11"/>
+  <text class="title" x="171" y="495">DDR</text>
+  <text class="subtitle" x="171" y="517">Image source et contours</text>
+  <path class="control" d="M65 588H105"/>
+  <text class="label" x="115" y="593">Commande</text>
+  <path class="data" d="M286 588H326"/>
+  <text class="label" x="336" y="593">Données · AXI4 ou AXI4-Stream (MM2S/S2MM)</text>
+  <path class="measure" d="M710 588H750"/>
+  <text class="label" x="760" y="593">Chronométrage utilisé</text>
+</svg>
