@@ -1,41 +1,35 @@
 
-# Portfolio - Hary Tahiana ANDRIATORAKA
+# Portfolio de Hary Tahiana ANDRIATORAKA
 
-Portfolio personnel présentant mon parcours, mes compétences
-et mes projets en systèmes embarqués.
+Portfolio personnel présentant mon parcours et mes réalisations en systèmes embarqués.
 
-Diplômé d'un Master 2 Systèmes embarqués et systèmes intégrés
-à l'Université Bretagne Sud, j'ai réalisé ma deuxième année
-en alternance au Lab-STICC.
+Diplômé d'un Master Systèmes embarqués et systèmes intégrés à l'Université Bretagne Sud, j'ai réalisé ma dernière année en alternance au Lab-STICC.
 
 ## Domaines techniques
 
-- Développement C/C++
-- Linux embarqué
-- ROS 2
-- NVIDIA Jetson
-- IA embarquée et vision stéréo
+- C/C++ et Linux embarqué
+- ROS 2, IA embarquée et vision stéréo sur NVIDIA Jetson
 - STM32 et FreeRTOS
+- FPGA, VHDL et conception RTL
+- Intégration et validation sur cible
 
-## Technologies du portfolio
+## Projets présentés
 
-- HTML5 : structure et contenu
-- CSS3 : mise en forme et responsive design
-- JavaScript : interactions
-- GitHub Pages : hébergement
+- Perception stéréo embarquée — Handivoile
+- Pipeline DeepStream / TensorRT — Handivoile
+- STM32 / FreeRTOS
+- [Jeu Pong sur FPGA](projects/pong-fpga.html)
 
-## Structure du projet
+## Arborescence
 
-- index.html : page principale
-- css/ : feuilles de style
-- js/ : scripts JavaScript
-- assets/ : ressources visuelles
+- `index.html` — accueil
+- `projects/` — fiches détaillées
+- `css/` — styles du site et des fiches
+- `assets/` — images et schémas
+- `js/` — scripts du site
 
 ## Exécution locale
 
-Ouvrir index.html dans un navigateur ou utiliser
-un serveur HTTP local.
+Ouvrir `index.html` dans un navigateur ou lancer Live Server depuis la racine du dépôt dans VS Code.
 
-## Portfolio en ligne
-
-https://hary-t.github.io/Portfolio/
+[Voir le portfolio en ligne](https://hary-t.github.io/Portfolio/)

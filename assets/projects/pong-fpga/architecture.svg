@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="612" viewBox="0 0 760 612" role="img" aria-labelledby="title description">
+  <title id="title">Architecture fonctionnelle du Pong sur FPGA</title>
+  <desc id="description">L’horloge système de 100 MHz alimente le diviseur et score_display. Le diviseur fournit 25 MHz à vga_sync, game_logic et vga_display. Les commandes vont à game_logic et SW0 au rendu. vga_sync envoie les coordonnées et la zone active au rendu ainsi que HSYNC et VSYNC au moniteur. game_logic envoie les positions et les scores au rendu, et les scores au bloc sept segments. Le rendu fournit RGB au moniteur.</desc>
+
+  <defs>
+    <marker id="arrow-clock" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0 0 10 5 0 10Z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-control" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0 0 10 5 0 10Z" fill="#475569"/>
+    </marker>
+    <marker id="arrow-data" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0 0 10 5 0 10Z" fill="#0f172a"/>
+    </marker>
+  </defs>
+
+  <style>
+    text { font-family: "Red Hat Text", system-ui, sans-serif; fill: #0f172a; }
+    .domain { fill: #f6f9ff; stroke: #bfdbfe; stroke-width: 1.5; }
+    .domain-title { font-size: 14px; font-weight: 700; fill: #1d4ed8; }
+    .node { fill: #fff; stroke: #94a3b8; stroke-width: 1.5; }
+    .node-title { font-size: 17px; font-weight: 700; text-anchor: middle; }
+    .external-title { font-size: 15px; font-weight: 700; text-anchor: middle; }
+    .node-detail { font-size: 13px; fill: #475569; text-anchor: middle; }
+    .label { font-size: 13px; font-weight: 600; }
+    .label-on-domain { paint-order: stroke; stroke: #f6f9ff; stroke-width: 5; stroke-linejoin: round; }
+    .clock, .control, .data { fill: none; stroke-width: 2.4; stroke-linejoin: round; }
+    .clock { stroke: #2563eb; }
+    .control { stroke: #475569; stroke-dasharray: 6 4; }
+    .data { stroke: #0f172a; }
+  </style>
+
+  <rect x="0" y="0" width="760" height="612" fill="#fff"/>
+  <rect class="domain" x="24" y="100" width="184" height="390" rx="16"/>
+  <rect class="domain" x="250" y="100" width="486" height="390" rx="16"/>
+  <text class="domain-title" x="40" y="126">Domaine 100 MHz</text>
+  <text class="domain-title" x="266" y="126">Domaine pixel · 25 MHz</text>
+
+  <g aria-label="Distribution des horloges">
+    <path class="clock" d="M128 74V88H175V148H128V175" marker-end="url(#arrow-clock)"/>
+    <path class="clock" d="M128 148H46V412H67" marker-end="url(#arrow-clock)"/>
+    <circle cx="128" cy="148" r="3.5" fill="#2563eb"/>
+    <path class="clock" d="M189 205H228V151H607V192" marker-end="url(#arrow-clock)"/>
+    <path class="clock" d="M361 151V192" marker-end="url(#arrow-clock)"/>
+    <path class="clock" d="M477 151V371" marker-end="url(#arrow-clock)"/>
+    <circle cx="361" cy="151" r="3.5" fill="#2563eb"/>
+    <circle cx="477" cy="151" r="3.5" fill="#2563eb"/>
+  </g>
+
+  <g aria-label="Signaux de commande">
+    <path class="control" d="M669 74V192" marker-end="url(#arrow-control)"/>
+    <path class="control" d="M704 74V407H600" marker-end="url(#arrow-control)"/>
+    <text class="label label-on-domain" x="637" y="397">SW0</text>
+  </g>
+
+  <g aria-label="Flux de données et sorties">
+    <path class="data" d="M305 253V517H481V536" marker-end="url(#arrow-data)"/>
+    <path class="data" d="M386 253V388H429" marker-end="url(#arrow-data)"/>
+    <path class="data" d="M650 253V342H555V371" marker-end="url(#arrow-data)"/>
+    <path d="M258 297H550" fill="none" stroke="#f6f9ff" stroke-width="8"/>
+    <path class="data" d="M555 253V297H227V420H189" marker-end="url(#arrow-data)"/>
+    <path class="data" d="M545 433V536" marker-end="url(#arrow-data)"/>
+    <path class="data" d="M128 442V536" marker-end="url(#arrow-data)"/>
+    <text class="label label-on-domain" x="414" y="287">Scores</text>
+    <text class="label label-on-domain" x="621" y="331" text-anchor="end">Positions + scores</text>
+    <text class="label label-on-domain" x="397" y="350">Pixels +</text>
+    <text class="label label-on-domain" x="397" y="366">zone active</text>
+    <text class="label" x="322" y="508">HSYNC / VSYNC</text>
+    <text class="label label-on-domain" x="556" y="465">RGB</text>
+    <text class="label" x="142" y="513">Segments + anodes</text>
+  </g>
+
+  <g aria-label="Blocs et périphériques">
+    <rect class="node" x="52" y="22" width="152" height="52" rx="11"/>
+    <text class="external-title" x="128" y="44">Horloge système</text>
+    <text class="node-detail" x="128" y="62">100 MHz</text>
+
+    <rect class="node" x="507" y="22" width="222" height="52" rx="11"/>
+    <text class="external-title" x="618" y="44">Boutons et interrupteurs</text>
+    <text class="node-detail" x="618" y="62">Raquettes, pause et seconde balle</text>
+
+    <rect class="node" x="67" y="175" width="122" height="60" rx="11"/>
+    <text class="node-title" x="128" y="200">clk_div</text>
+    <text class="node-detail" x="128" y="220">Division par 4</text>
+
+    <rect class="node" x="279" y="192" width="164" height="61" rx="11"/>
+    <text class="node-title" x="361" y="218">vga_sync</text>
+    <text class="node-detail" x="361" y="238">Balayage et synchros</text>
+
+    <rect class="node" x="536" y="192" width="165" height="61" rx="11"/>
+    <text class="node-title" x="619" y="218">game_logic</text>
+    <text class="node-detail" x="619" y="238">États, positions, scores</text>
+
+    <rect class="node" x="67" y="382" width="122" height="60" rx="11"/>
+    <text class="node-title" x="128" y="408">score_display</text>
+    <text class="node-detail" x="128" y="428">Multiplexage</text>
+
+    <rect class="node" x="429" y="371" width="171" height="62" rx="11"/>
+    <text class="node-title" x="514" y="398">vga_display</text>
+    <text class="node-detail" x="514" y="418">Couleur du pixel</text>
+
+    <rect class="node" x="27" y="536" width="202" height="39" rx="10"/>
+    <text class="external-title" x="128" y="561">Afficheurs sept segments</text>
+
+    <rect class="node" x="433" y="536" width="184" height="39" rx="10"/>
+    <text class="external-title" x="525" y="561">Moniteur VGA</text>
+  </g>
+
+  <g aria-label="Légende">
+    <path class="clock" d="M263 595H291"/>
+    <text class="label" x="298" y="600">Horloge</text>
+    <path class="control" d="M386 595H414"/>
+    <text class="label" x="421" y="600">Commande</text>
+    <path class="data" d="M523 595H551"/>
+    <text class="label" x="558" y="600">Données / sorties</text>
+  </g>
+</svg>

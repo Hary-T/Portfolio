@@ -5,6 +5,47 @@
 resume_projet.txt
 drafts/
 
+# Documents privés et archives de travail
+*.doc
+*.docx
+*.odt
+*.ppt
+*.pptx
+*.odp
+*.xls
+*.xlsx
+*.ods
+*.zip
+*.7z
+*.rar
+
+# Sources et livrables FPGA universitaires
+/FPGA BASYS 3 PING PONG/
+*.vhd
+*.vhdl
+*.v
+*.sv
+*.xdc
+*.xpr
+*.bit
+*.dcp
+*.ltx
+*.rpt
+*.rpx
+*.wdb
+*.wcfg
+vivado*.jou
+vivado*.log
+vivado*.str
+.Xil/
+*.cache/
+*.gen/
+*.hw/
+*.ip_user_files/
+*.runs/
+*.sim/
+*.srcs/
+
 # Configuration locale de VS Code
 .vscode/
 
