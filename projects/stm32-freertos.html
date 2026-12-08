@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stabilisateur 3 axes sur STM32 et FreeRTOS | Hary Tahiana</title>
+    <meta name="description" content="Stabilisateur à trois axes sur STM32F411RE et FreeRTOS : acquisition du MPU6050, estimation de l’orientation et commande PWM de trois servomoteurs.">
+
+    <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600;700&amp;family=Red+Hat+Text:wght@400;500;600&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/projects.css">
+</head>
+
+<body>
+    <header class="site-header">
+        <nav class="navbar" aria-label="Navigation principale">
+            <a href="../index.html" class="logo">Hary Tahiana</a>
+            <ul class="nav-links">
+                <li><a href="../index.html#about">À propos</a></li>
+                <li><a href="../index.html#skills">Compétences</a></li>
+                <li><a href="../index.html#projects">Projets</a></li>
+                <li><a href="../index.html#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="project-detail">
+        <a class="project-back" href="../index.html#projects"><span aria-hidden="true">←</span> Retour au portfolio</a>
+
+        <header class="project-hero">
+            <div class="project-intro">
+                <p class="project-context">Projet universitaire · 2024</p>
+                <h1>Stabilisateur 3 axes sur STM32 et FreeRTOS</h1>
+                <p class="project-summary">
+                    Réalisation d’un prototype de stabilisateur à trois axes sur une carte Nucleo STM32F411RE.
+                    Sous FreeRTOS, le logiciel acquiert les mesures d’un MPU6050, estime l’orientation et commande
+                    trois servomoteurs par PWM.
+                </p>
+            </div>
+        </header>
+
+        <dl class="project-metrics" aria-label="Chiffres clés du projet">
+            <div><dt>Plateforme</dt><dd>STM32F411RE</dd></div>
+            <div><dt>PWM configurée</dt><dd>50 Hz</dd></div>
+            <div><dt>Flash</dt><dd>≈ 10,1 %</dd></div>
+            <div><dt>RAM</dt><dd>16,64 %</dd></div>
+        </dl>
+
+        <section class="project-section" aria-labelledby="contexte">
+            <h2 id="contexte">Contexte et objectifs</h2>
+            <p>
+                Le prototype vise à compenser les mouvements du support sur trois axes. Le logiciel répartit
+                la lecture du capteur, le calcul d’orientation et la commande des servomoteurs entre des tâches
+                FreeRTOS.
+            </p>
+        </section>
+
+        <section class="project-section" aria-labelledby="architecture">
+            <h2 id="architecture">Architecture fonctionnelle</h2>
+            <p>
+                Le logiciel est organisé en plusieurs tâches FreeRTOS chargées de l’acquisition, du filtrage,
+                de l’estimation de l’orientation et de la commande des servomoteurs. Les données sont échangées
+                entre les tâches à l’aide de files de messages.
+            </p>
+            <figure class="project-diagram">
+                <img src="../assets/projects/stm32-freertos/architecture.svg" width="760" height="656"
+                    loading="lazy" decoding="async"
+                    alt="Le MPU6050 alimente la chaîne d’acquisition, de filtrage et d’estimation. Les tâches servo et série partagent la file d’orientation. Une seule tâche retire chaque message. La surveillance vérifie la disponibilité de la file capteur et les débordements UART.">
+                <figcaption><a href="../assets/projects/stm32-freertos/architecture.svg">Voir le schéma en grand</a></figcaption>
+            </figure>
+        </section>
+
+        <section class="project-section" aria-labelledby="fonctionnement">
+            <h2 id="fonctionnement">Fonctionnement du système</h2>
+            <div class="project-module-grid">
+                <div>
+                    <h3>Acquisition et calibration</h3>
+                    <p>
+                        La tâche d’initialisation configure le MPU6050, calibre le gyroscope et l’accéléromètre,
+                        puis démarre les trois sorties PWM. La tâche d’acquisition lit le capteur sur I²C
+                        à 100 kHz et applique les corrections d’offset.
+                    </p>
+                </div>
+                <div>
+                    <h3>Tâches et files FreeRTOS</h3>
+                    <p>
+                        L’acquisition attend 10 ms après chaque lecture et mise en file. Le temps de lecture
+                        et l’ordonnancement s’ajoutent à ce délai. Les tâches de filtrage et d’estimation
+                        attendent chacune un message de la file précédente.
+                    </p>
+                </div>
+                <div>
+                    <h3>Filtrage et estimation</h3>
+                    <p>
+                        Une moyenne glissante sur dix échantillons lisse les mesures du gyroscope. Le filtre
+                        complémentaire combine les données du gyroscope et de l’accéléromètre pour estimer le
+                        roulis et le tangage. Le lacet est calculé par intégration de la vitesse de rotation,
+                        avec une remise à zéro périodique pour limiter l’accumulation de dérive.
+                    </p>
+                </div>
+                <div>
+                    <h3>Commande des servomoteurs</h3>
+                    <p>
+                        Les angles estimés sont convertis en commandes PWM afin d’ajuster la position des
+                        trois servomoteurs. Les consignes sont centrées autour de 90° et limitées à la plage
+                        de fonctionnement prévue.
+                    </p>
+                </div>
+                <div>
+                    <h3>Communication et surveillance</h3>
+                    <p>
+                        La tâche série transmet les angles sur USART2 à 115 200 bit/s. Une autre tâche
+                        surveille l’espace disponible dans la file d’acquisition et signale les débordements
+                        de réception UART.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section class="project-section" aria-labelledby="validation">
+            <h2 id="validation">Validation et résultats</h2>
+            <p>
+                Les trois sorties PWM sont configurées à 50 Hz, avec des impulsions programmables de 600 à
+                2 200 µs et une résolution temporelle de 1 µs. Une mesure à l’oscilloscope a relevé une fréquence
+                de 50,175 Hz.
+            </p>
+            <p>
+                Les essais sur le prototype ont permis d’observer la réaction des servomoteurs aux inclinaisons
+                du capteur et de visualiser l’évolution des angles estimés avec STM32CubeMonitor.
+            </p>
+
+            <div class="project-gallery">
+                <figure>
+                    <img src="../assets/projects/stm32-freertos/pwm-oscilloscope.webp" width="1193" height="888"
+                        loading="lazy" decoding="async"
+                        alt="Trace PWM à l’oscilloscope avec une base de temps de 5 ms et une fréquence affichée de 50,175 Hz">
+                    <figcaption>
+                        <strong>PWM à l’oscilloscope.</strong> Le relevé affiche 50,175 Hz.
+                        <a href="../assets/projects/stm32-freertos/pwm-oscilloscope.webp">Agrandir la capture</a>
+                    </figcaption>
+                </figure>
+                <figure>
+                    <img src="../assets/projects/stm32-freertos/capteur-servomoteur.webp" width="275" height="321"
+                        loading="lazy" decoding="async"
+                        alt="Gros plan du capteur MPU6050 tenu près d’un servomoteur du prototype">
+                    <figcaption><strong>Essai sur le montage.</strong> Le capteur MPU6050 et un servomoteur du prototype.</figcaption>
+                </figure>
+                <figure>
+                    <img src="../assets/projects/stm32-freertos/accelerometre-cubemonitor.png" width="795" height="402"
+                        loading="lazy" decoding="async"
+                        alt="Mesures brutes de l’accéléromètre sur les axes X, Y et Z en fonction du temps">
+                    <figcaption>
+                        <strong>Acquisition du MPU6050.</strong> Valeurs brutes de l’accéléromètre sur trois axes.
+                        <a href="../assets/projects/stm32-freertos/accelerometre-cubemonitor.png">Agrandir les signaux</a>
+                    </figcaption>
+                </figure>
+                <figure class="project-gallery-wide">
+                    <img src="../assets/projects/stm32-freertos/angles-cubemonitor.png" width="805" height="408"
+                        loading="lazy" decoding="async"
+                        alt="Courbes STM32CubeMonitor du tangage en bleu, du roulis en orange et du lacet en vert au cours d’un essai">
+                    <figcaption>
+                        <strong>Suivi de l’orientation.</strong> Roulis, tangage et lacet estimés pendant un essai.
+                        <a href="../assets/projects/stm32-freertos/angles-cubemonitor.png">Agrandir les courbes</a>
+                    </figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <section class="project-section" aria-labelledby="ressources">
+            <h2 id="ressources">Utilisation des ressources</h2>
+            <div class="project-meter">
+                <div class="project-meter-heading">
+                    <label for="flash-usage">Occupation de la Flash</label>
+                    <span><strong>≈ 10,1 %</strong></span>
+                </div>
+                <meter id="flash-usage" min="0" max="524288" value="52712">52 712 sur 524 288 octets</meter>
+            </div>
+            <div class="project-meter">
+                <div class="project-meter-heading">
+                    <label for="ram-usage">Occupation de la RAM</label>
+                    <span><strong>16,64 %</strong></span>
+                </div>
+                <meter id="ram-usage" min="0" max="131072" value="21808">21 808 sur 131 072 octets</meter>
+            </div>
+
+            <table class="project-results">
+                <caption>Occupation mémoire du build Debug de décembre 2024</caption>
+                <thead>
+                    <tr><th scope="col">Mémoire</th><th scope="col">Utilisés (octets)</th><th scope="col">Capacité (octets)</th></tr>
+                </thead>
+                <tbody>
+                    <tr><th scope="row">Flash</th><td>52 712</td><td>524 288</td></tr>
+                    <tr><th scope="row">RAM</th><td>21 808</td><td>131 072</td></tr>
+                </tbody>
+            </table>
+            <p class="project-note">
+                Les nombres d’octets proviennent de la carte mémoire de l’éditeur de liens du build Debug historique.
+                L’occupation RAM inclut les réservations du build, dont le tas FreeRTOS.
+            </p>
+        </section>
+
+        <section class="project-section" aria-labelledby="competences">
+            <h2 id="competences">Compétences techniques</h2>
+            <p>
+                Développement embarqué en C sur STM32, programmation multitâche avec FreeRTOS, communication
+                inter-tâches, acquisition de capteurs par I²C, commande PWM, communication UART, débogage
+                et validation sur banc.
+            </p>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p>© 2026 Hary Tahiana ANDRIATORAKA</p>
+    </footer>
+</body>
+
+</html>
