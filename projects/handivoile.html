@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perception embarquée pour l’assistance à la navigation | Hary Tahiana</title>
+    <meta name="description" content="Alternance au Lab-STICC sur la perception stéréo, l’intégration ROS 2 et le traitement vidéo accéléré avec DeepStream sur NVIDIA Jetson.">
+
+    <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600;700&amp;family=Red+Hat+Text:wght@400;500;600&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/projects.css">
+</head>
+
+<body>
+    <header class="site-header">
+        <nav class="navbar" aria-label="Navigation principale">
+            <a href="../index.html" class="logo">Hary Tahiana</a>
+            <ul class="nav-links">
+                <li><a href="../index.html#about">À propos</a></li>
+                <li><a href="../index.html#skills">Compétences</a></li>
+                <li><a href="../index.html#projects">Projets</a></li>
+                <li><a href="../index.html#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="project-detail">
+        <a class="project-back" href="../index.html#projects"><span aria-hidden="true">←</span> Retour au portfolio</a>
+
+        <header class="project-hero">
+            <div class="project-intro">
+                <p class="project-context">Alternance · Lab-STICC · 2025–2026</p>
+                <h1>Perception embarquée pour l’assistance à la navigation</h1>
+                <p class="project-summary">
+                    Développement d’un système de perception embarqué pour détecter des objets en environnement
+                    maritime et estimer leur distance. L’alternance a d’abord porté sur l’intégration d’une chaîne
+                    de perception stéréo sous ROS 2, puis sur une seconde architecture de traitement vidéo
+                    avec DeepStream.
+                </p>
+            </div>
+        </header>
+
+        <dl class="project-metrics" aria-label="Repères clés du projet">
+            <div><dt>Vision</dt><dd>Stéréovision</dd></div>
+            <div><dt>Middleware</dt><dd>ROS 2</dd></div>
+            <div><dt>Plateforme</dt><dd>Jetson Orin NX</dd></div>
+            <div><dt>Traitement vidéo</dt><dd>DeepStream</dd></div>
+        </dl>
+
+        <section class="project-section" aria-labelledby="contexte">
+            <h2 id="contexte">Contexte et objectifs</h2>
+            <p>
+                Dans le cadre du projet Handivoile, l’objectif était de fournir une estimation de la distance
+                des objets visibles pour l’assistance à la navigation. Le travail portait sur l’intégration
+                du traitement d’image et de l’estimation de distance sur une plateforme NVIDIA Jetson.
+            </p>
+        </section>
+
+        <section class="project-section" aria-labelledby="perception-stereo">
+            <h2 id="perception-stereo">Perception stéréo sous ROS 2</h2>
+            <p>
+                La première architecture détecte les objets dans les deux images et exploite leur apparence
+                pour les associer d’une vue à l’autre. Les paires obtenues servent à estimer les distances.
+            </p>
+            <div class="project-gallery">
+                <figure class="project-diagram project-gallery-wide">
+                    <img src="../assets/projects/handivoile/perception-stereo-ros2.svg" width="880" height="184"
+                        loading="lazy" decoding="async"
+                        alt="Sur Jetson Orin NX sous ROS 2, les images de la caméra stéréo alimentent la détection. La chaîne associe les mêmes objets dans les deux vues, estime leur distance par triangulation et restitue les résultats.">
+                    <figcaption><a href="../assets/projects/handivoile/perception-stereo-ros2.svg">Voir le schéma de perception stéréo en grand</a></figcaption>
+                </figure>
+                <div class="project-module-grid project-gallery-wide">
+                    <div>
+                        <h3>Acquisition stéréo</h3>
+                        <p>Intégration de la caméra stéréo et exploitation des images gauche et droite dans un environnement ROS 2.</p>
+                    </div>
+                    <div>
+                        <h3>Détection d’objets</h3>
+                        <p>Intégration de modèles de détection et optimisation de leur exécution sur NVIDIA Jetson avec TensorRT.</p>
+                    </div>
+                    <div>
+                        <h3>Association stéréo</h3>
+                        <p>Exploitation des caractéristiques visuelles pour retrouver le même objet dans les deux images.</p>
+                    </div>
+                    <div>
+                        <h3>Estimation des distances</h3>
+                        <p>Mise en œuvre du calcul de distance par triangulation et intégration de la restitution sous ROS 2.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="project-section" aria-labelledby="traitement-video">
+            <h2 id="traitement-video">Traitement vidéo accéléré avec DeepStream</h2>
+            <p>
+                La seconde architecture traite une séquence stéréo enregistrée. DeepStream et GStreamer prennent
+                en charge la vidéo, la détection et le suivi dans le temps. Les objets sont ensuite associés
+                entre les deux vues. ROS 2 exploite ces paires pour calculer et afficher les distances.
+            </p>
+            <div class="project-gallery">
+                <figure class="project-diagram project-gallery-wide">
+                    <img src="../assets/projects/handivoile/traitement-video-deepstream.svg" width="940" height="200"
+                        loading="lazy" decoding="async"
+                        alt="Une séquence stéréo enregistrée alimente le traitement vidéo DeepStream et GStreamer. TensorRT accélère la détection. Les objets sont suivis dans le temps, puis associés entre les vues. ROS 2 reçoit les paires et estime les distances par triangulation avant de les afficher.">
+                    <figcaption><a href="../assets/projects/handivoile/traitement-video-deepstream.svg">Voir le schéma DeepStream en grand</a></figcaption>
+                </figure>
+                <div class="project-module-grid project-gallery-wide">
+                    <div>
+                        <h3>Traitement vidéo</h3>
+                        <p>Intégration d’une chaîne de traitement vidéo avec DeepStream et GStreamer sur NVIDIA Jetson.</p>
+                    </div>
+                    <div>
+                        <h3>Inférence accélérée</h3>
+                        <p>Utilisation de TensorRT pour accélérer l’exécution des modèles de détection d’objets.</p>
+                    </div>
+                    <div>
+                        <h3>Suivi d’objets</h3>
+                        <p>Comparaison de plusieurs solutions de suivi sur une même séquence et observation de leur effet sur les associations entre les vues.</p>
+                    </div>
+                    <div>
+                        <h3>Intégration ROS 2</h3>
+                        <p>Exploitation des paires d’objets produites par le traitement vidéo pour estimer les distances par triangulation et les visualiser sous ROS 2.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="project-section" aria-labelledby="validation">
+            <h2 id="validation">Validation et résultats</h2>
+            <p>
+                Les essais de la première chaîne sur des images stéréo ont permis d’observer l’association
+                des objets entre les vues et la restitution des distances pour les objets associés.
+            </p>
+            <p>
+                Les essais de la seconde chaîne ont été réalisés hors ligne sur une séquence stéréo
+                enregistrée. Ils ont servi à comparer les solutions de suivi et à vérifier la restitution
+                des distances sous ROS 2.
+            </p>
+        </section>
+
+        <section class="project-section" aria-labelledby="competences">
+            <h2 id="competences">Compétences techniques</h2>
+            <p>
+                Développement logiciel embarqué en C, C++ et Python, Linux embarqué, ROS 2, vision stéréo,
+                NVIDIA Jetson, TensorRT, DeepStream, GStreamer, intégration et validation sur cible.
+            </p>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p>© 2026 Hary Tahiana ANDRIATORAKA</p>
+    </footer>
+</body>
+
+</html>

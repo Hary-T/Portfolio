@@ -99,6 +99,10 @@
     max-width: 48ch;
 }
 
+.project-hero > .project-intro:only-child .project-summary {
+    max-width: 68ch;
+}
+
 .project-detail figure {
     margin: 0;
 }

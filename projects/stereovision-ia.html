@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stéréovision et IA embarquée | Hary Tahiana</title>
+    <meta name="description" content="Stage au Lab-STICC sur la comparaison, l’optimisation et le déploiement de modèles de stéréovision sur Jetson Xavier NX sous ROS 1.">
+
+    <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600;700&amp;family=Red+Hat+Text:wght@400;500;600&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/projects.css">
+</head>
+
+<body>
+    <header class="site-header">
+        <nav class="navbar" aria-label="Navigation principale">
+            <a href="../index.html" class="logo">Hary Tahiana</a>
+            <ul class="nav-links">
+                <li><a href="../index.html#about">À propos</a></li>
+                <li><a href="../index.html#skills">Compétences</a></li>
+                <li><a href="../index.html#projects">Projets</a></li>
+                <li><a href="../index.html#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="project-detail">
+        <a class="project-back" href="../index.html#projects"><span aria-hidden="true">←</span> Retour au portfolio</a>
+
+        <header class="project-hero">
+            <div class="project-intro">
+                <p class="project-context">Stage · Lab-STICC · 2025</p>
+                <h1>Stéréovision et IA embarquée</h1>
+                <p class="project-summary">
+                    Comparaison et déploiement de modèles d’intelligence artificielle pour estimer la
+                    profondeur à partir d’images stéréo. Les essais ont été réalisés sur une plateforme
+                    NVIDIA Jetson Xavier NX sous ROS 1.
+                </p>
+            </div>
+        </header>
+
+        <dl class="project-metrics" aria-label="Repères clés du projet">
+            <div><dt>Vision</dt><dd>Stéréovision</dd></div>
+            <div><dt>Middleware</dt><dd>ROS 1</dd></div>
+            <div><dt>Plateforme</dt><dd>Jetson Xavier NX</dd></div>
+            <div><dt>Optimisation</dt><dd>TensorRT</dd></div>
+        </dl>
+
+        <section class="project-section" aria-labelledby="contexte">
+            <h2 id="contexte">Contexte et objectifs</h2>
+            <p>
+                Le stage visait à étudier des solutions de stéréovision adaptées aux contraintes de calcul
+                d’une plateforme embarquée. L’objectif était de comparer les modèles d’IA, d’optimiser leur
+                exécution et d’évaluer leurs estimations par rapport à la profondeur fournie par la caméra.
+            </p>
+        </section>
+
+        <section class="project-section" aria-labelledby="demarche">
+            <h2 id="demarche">Démarche d’étude</h2>
+            <p>
+                Le schéma résume les étapes du stage, de la comparaison des modèles jusqu’aux essais
+                sur Jetson. La profondeur fournie par la caméra sert de point de comparaison.
+            </p>
+            <figure class="project-diagram">
+                <img src="../assets/projects/stereovision-ia/demarche-stereovision.svg" width="920" height="330"
+                    loading="lazy" decoding="async"
+                    alt="Démarche du stage. À partir des images stéréo, les modèles existants et préalablement réentraînés sont évalués, optimisés avec ONNX et TensorRT, puis déployés sur Jetson sous ROS 1. Les estimations sont comparées à la profondeur fournie par la caméra.">
+                <figcaption><a href="../assets/projects/stereovision-ia/demarche-stereovision.svg">Voir le schéma en grand</a></figcaption>
+            </figure>
+        </section>
+
+        <section class="project-section" aria-labelledby="realisations">
+            <h2 id="realisations">Réalisations</h2>
+            <div class="project-module-grid">
+                <div>
+                    <h3>Comparaison des modèles</h3>
+                    <p>
+                        Étude de différentes solutions de stéréovision selon leurs estimations de profondeur,
+                        leurs temps d’inférence et leur utilisation des ressources de la Jetson.
+                    </p>
+                </div>
+                <div>
+                    <h3>Évaluation des modèles réentraînés</h3>
+                    <p>
+                        Exploitation et évaluation de variantes de LightStereo préalablement réentraînées,
+                        en vue de leur déploiement embarqué.
+                    </p>
+                </div>
+                <div>
+                    <h3>Optimisation et déploiement</h3>
+                    <p>
+                        Export des modèles au format ONNX et optimisation de l’inférence avec TensorRT
+                        sur NVIDIA Jetson Xavier NX.
+                    </p>
+                </div>
+                <div>
+                    <h3>Intégration sous ROS</h3>
+                    <p>
+                        Développement et intégration d’un module de stéréovision en C++ sous ROS 1,
+                        à partir d’un code de déploiement existant.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section class="project-section" aria-labelledby="validation">
+            <h2 id="validation">Validation et résultats</h2>
+            <p>
+                Les essais sur Jetson ont permis d’évaluer les gains d’inférence obtenus avec TensorRT.
+                Sur une séquence enregistrée, les estimations de LightStereo-M étaient plus proches
+                de la profondeur fournie par la caméra à courte distance et plus dispersées avec l’éloignement.
+            </p>
+        </section>
+
+        <section class="project-section" aria-labelledby="competences">
+            <h2 id="competences">Compétences techniques</h2>
+            <p>
+                Stéréovision, évaluation de modèles d’intelligence artificielle, PyTorch, ONNX, TensorRT,
+                développement en C++ et Python, intégration ROS 1 et optimisation de l’inférence sur NVIDIA Jetson.
+            </p>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p>© 2026 Hary Tahiana ANDRIATORAKA</p>
+    </footer>
+</body>
+
+</html>

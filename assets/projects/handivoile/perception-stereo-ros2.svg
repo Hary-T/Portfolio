@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="184" viewBox="0 0 880 184" role="img" aria-labelledby="titre description">
+  <title id="titre">Première architecture, perception stéréo sous ROS 2</title>
+  <desc id="description">La caméra fournit deux images de la même scène. Sur Jetson Orin NX avec ROS 2, les objets sont détectés et associés entre les deux vues. Les distances sont estimées par triangulation puis restituées.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0 0 10 5 0 10Z" fill="#0f766e"/>
+    </marker>
+  </defs>
+  <style>
+    text { font-family: system-ui, sans-serif; fill: #0f172a; }
+    .panel { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.5; }
+    .panel-title { font-size: 15px; font-weight: 700; fill: #475569; }
+    .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.5; }
+    .title { font-size: 16px; font-weight: 700; text-anchor: middle; }
+    .subtitle { font-size: 14px; fill: #475569; text-anchor: middle; }
+    .flow { fill: none; stroke: #0f766e; stroke-width: 2.5; }
+  </style>
+  <rect width="880" height="184" fill="#fff"/>
+  <rect class="panel" x="190" y="24" width="670" height="136" rx="18"/>
+  <text class="panel-title" x="207" y="51">NVIDIA Jetson Orin NX · ROS 2</text>
+
+  <path class="flow" d="M172 106H207" marker-end="url(#arrow)"/>
+  <path class="flow" d="M346 106H371" marker-end="url(#arrow)"/>
+  <path class="flow" d="M510 106H535" marker-end="url(#arrow)"/>
+  <path class="flow" d="M674 106H699" marker-end="url(#arrow)"/>
+
+  <rect class="box" x="20" y="72" width="152" height="68" rx="11"/>
+  <text class="title" x="96" y="100">Acquisition stéréo</text>
+  <text class="subtitle" x="96" y="122">Deux vues stéréo</text>
+
+  <rect class="box" x="207" y="72" width="139" height="68" rx="11"/>
+  <text class="title" x="276.5" y="100">Détection</text>
+  <text class="subtitle" x="276.5" y="122">des objets</text>
+  <rect class="box" x="371" y="72" width="139" height="68" rx="11"/>
+  <text class="title" x="440.5" y="100">Association</text>
+  <text class="subtitle" x="440.5" y="122">entre les deux vues</text>
+  <rect class="box" x="535" y="72" width="139" height="68" rx="11"/>
+  <text class="title" x="604.5" y="100">Estimation</text>
+  <text class="subtitle" x="604.5" y="122">par triangulation</text>
+  <rect class="box" x="699" y="72" width="144" height="68" rx="11"/>
+  <text class="title" x="771" y="100">Restitution</text>
+  <text class="subtitle" x="771" y="122">des distances</text>
+</svg>

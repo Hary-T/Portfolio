@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="200" viewBox="0 0 940 200" role="img" aria-labelledby="titre description">
+  <title id="titre">Seconde architecture, traitement vidéo accéléré et estimation de distance</title>
+  <desc id="description">Le traitement DeepStream et GStreamer exploite une séquence stéréo enregistrée. Il détecte les objets avec TensorRT, suit leur déplacement dans le temps et forme les paires stéréo en sortie. ROS 2 utilise ces paires pour estimer les distances par triangulation et les afficher.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0 0 10 5 0 10Z" fill="#0f766e"/>
+    </marker>
+  </defs>
+  <style>
+    text { font-family: system-ui, sans-serif; fill: #0f172a; }
+    .panel { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.5; }
+    .panel-title { font-size: 15px; font-weight: 700; fill: #475569; }
+    .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.5; }
+    .title { font-size: 16px; font-weight: 700; text-anchor: middle; }
+    .subtitle { font-size: 14px; fill: #475569; text-anchor: middle; }
+    .flow { fill: none; stroke: #0f766e; stroke-width: 2.5; }
+  </style>
+  <rect width="940" height="200" fill="#fff"/>
+  <rect class="panel" x="177" y="24" width="500" height="152" rx="18"/>
+  <rect class="panel" x="704" y="24" width="216" height="152" rx="18"/>
+  <text class="panel-title" x="194" y="51">DeepStream · GStreamer</text>
+  <text class="panel-title" x="721" y="51">ROS 2</text>
+
+  <path class="flow" d="M158 112H194" marker-end="url(#arrow)"/>
+  <path class="flow" d="M332 112H357" marker-end="url(#arrow)"/>
+  <path class="flow" d="M495 112H520" marker-end="url(#arrow)"/>
+  <path class="flow" d="M660 112H721" marker-end="url(#arrow)"/>
+
+  <rect class="box" x="20" y="72" width="138" height="80" rx="11"/>
+  <text class="title" x="89" y="106">Séquence stéréo</text>
+  <text class="subtitle" x="89" y="129">enregistrée</text>
+
+  <rect class="box" x="194" y="72" width="138" height="80" rx="11"/>
+  <text class="title" x="263" y="99">Traitement vidéo</text>
+  <text class="subtitle" x="263" y="120">et détection</text>
+  <text class="subtitle" x="263" y="139">TensorRT</text>
+  <rect class="box" x="357" y="72" width="138" height="80" rx="11"/>
+  <text class="title" x="426" y="106">Suivi des objets</text>
+  <text class="subtitle" x="426" y="129">dans le temps</text>
+  <rect class="box" x="520" y="72" width="140" height="80" rx="11"/>
+  <text class="title" x="590" y="106">Association</text>
+  <text class="subtitle" x="590" y="129">entre les deux vues</text>
+
+  <rect class="box" x="721" y="72" width="182" height="80" rx="11"/>
+  <text class="title" x="812" y="106">Estimation et affichage</text>
+  <text class="subtitle" x="812" y="129">des distances</text>
+</svg>
