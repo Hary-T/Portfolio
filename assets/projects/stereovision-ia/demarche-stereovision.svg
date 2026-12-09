@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="330" viewBox="0 0 920 330" role="img" aria-labelledby="titre description">
+  <title id="titre">Démarche d’étude de la stéréovision embarquée</title>
+  <desc id="description">La démarche du stage part des images stéréo. La voie IA présente l’évaluation de modèles existants et préalablement réentraînés, l’optimisation de l’inférence avec ONNX et TensorRT, puis le déploiement sur Jetson sous ROS 1. Les estimations sont comparées à la profondeur fournie par la caméra.</desc>
+  <defs>
+    <marker id="arrow-ai" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0 0 10 5 0 10Z" fill="#0f766e"/>
+    </marker>
+    <marker id="arrow-camera" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0 0 10 5 0 10Z" fill="#1d4ed8"/>
+    </marker>
+  </defs>
+  <style>
+    text { font-family: system-ui, sans-serif; fill: #0f172a; }
+    .panel { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.5; }
+    .panel-title { font-size: 15px; font-weight: 700; fill: #475569; }
+    .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.5; }
+    .title { font-size: 16px; font-weight: 700; text-anchor: middle; }
+    .subtitle { font-size: 14px; fill: #475569; text-anchor: middle; }
+    .shared, .ai, .camera { fill: none; stroke-width: 2.5; stroke-linejoin: round; }
+    .shared { stroke: #475569; }
+    .ai { stroke: #0f766e; }
+    .camera { stroke: #1d4ed8; }
+  </style>
+  <rect width="920" height="330" fill="#fff"/>
+  <rect class="panel" x="216" y="23" width="507" height="146" rx="18"/>
+  <rect class="panel" x="216" y="212" width="507" height="95" rx="18"/>
+  <text class="panel-title" x="233" y="52">Approche par intelligence artificielle</text>
+  <text class="panel-title" x="233" y="238">Approche native</text>
+
+  <path class="shared" d="M171 180H195"/>
+  <path class="ai" d="M195 180V110H233" marker-end="url(#arrow-ai)"/>
+  <path class="camera" d="M195 180V273H353" marker-end="url(#arrow-camera)"/>
+  <circle cx="195" cy="180" r="3.5" fill="#475569"/>
+  <path class="ai" d="M375 110H398" marker-end="url(#arrow-ai)"/>
+  <path class="ai" d="M540 110H563" marker-end="url(#arrow-ai)"/>
+  <path class="ai" d="M705 110H742V164H763" marker-end="url(#arrow-ai)"/>
+  <path class="camera" d="M585 273H742V196H763" marker-end="url(#arrow-camera)"/>
+
+  <rect class="box" x="22" y="145" width="149" height="70" rx="11"/>
+  <text class="title" x="96.5" y="172">Acquisition</text>
+  <text class="subtitle" x="96.5" y="194">des images stéréo</text>
+
+  <rect class="box" x="233" y="73" width="142" height="74" rx="11"/>
+  <text class="title" x="304" y="96">Évaluation</text>
+  <text class="subtitle" x="304" y="116">Modèles existants</text>
+  <text class="subtitle" x="304" y="135">et réentraînés</text>
+  <rect class="box" x="398" y="73" width="142" height="74" rx="11"/>
+  <text class="title" x="469" y="96">Optimisation</text>
+  <text class="subtitle" x="469" y="116">de l’inférence</text>
+  <text class="subtitle" x="469" y="135">ONNX · TensorRT</text>
+  <rect class="box" x="563" y="73" width="142" height="74" rx="11"/>
+  <text class="title" x="634" y="104">Déploiement</text>
+  <text class="subtitle" x="634" y="126">Jetson · ROS 1</text>
+
+  <rect class="box" x="353" y="249" width="232" height="47" rx="11"/>
+  <text class="title" x="469" y="278">Profondeur de la caméra</text>
+
+  <rect class="box" x="763" y="135" width="135" height="90" rx="11"/>
+  <text class="title" x="830.5" y="161">Comparaison</text>
+  <text class="subtitle" x="830.5" y="182">des estimations</text>
+  <text class="subtitle" x="830.5" y="202">de profondeur</text>
+</svg>
