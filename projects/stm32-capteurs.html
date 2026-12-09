@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Système distribué d’acquisition et de contrôle sur STM32 | Hary Tahiana</title>
+    <meta name="description" content="Système embarqué sur deux STM32 : collecte de mesures, transmission UART et traitement des données pour la commande d’actionneurs.">
+
+    <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600;700&amp;family=Red+Hat+Text:wght@400;500;600&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/projects.css">
+</head>
+
+<body>
+    <header class="site-header">
+        <nav class="navbar" aria-label="Navigation principale">
+            <a href="../index.html" class="logo">Hary Tahiana</a>
+            <ul class="nav-links">
+                <li><a href="../index.html#about">À propos</a></li>
+                <li><a href="../index.html#skills">Compétences</a></li>
+                <li><a href="../index.html#projects">Projets</a></li>
+                <li><a href="../index.html#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="project-detail">
+        <a class="project-back" href="../index.html#projects"><span aria-hidden="true">←</span> Retour au portfolio</a>
+
+        <header class="project-hero">
+            <div class="project-intro">
+                <p class="project-context">Projet universitaire · 2025</p>
+                <h1>Système distribué d’acquisition et de contrôle sur STM32</h1>
+                <p class="project-summary">
+                    Réalisation d’un système embarqué permettant de collecter des données environnementales
+                    et physiques, puis de les transmettre à une seconde carte chargée de leur traitement
+                    et de la commande d’actionneurs.
+                </p>
+            </div>
+        </header>
+
+        <dl class="project-metrics" aria-label="Chiffres clés du projet">
+            <div><dt>Plateforme</dt><dd>STM32F411RE</dd></div>
+            <div><dt>Microcontrôleurs</dt><dd>2</dd></div>
+            <div><dt>Sources de mesures</dt><dd>4</dd></div>
+            <div><dt>Communication</dt><dd>UART</dd></div>
+        </dl>
+
+        <section class="project-section" aria-labelledby="contexte">
+            <h2 id="contexte">Contexte et objectifs</h2>
+            <p>
+                Le projet répartit les fonctions entre deux cartes. La première centralise les relevés des
+                capteurs. La seconde utilise la température et la distance pour la signalisation par LED
+                et calcule une consigne de servomoteur à partir de la distance.
+            </p>
+        </section>
+
+        <section class="project-section" aria-labelledby="architecture">
+            <h2 id="architecture">Architecture fonctionnelle</h2>
+            <p>
+                Les capteurs sont reliés à la carte d’acquisition. La liaison UART transporte les demandes
+                de la carte de contrôle et les relevés en retour.
+            </p>
+            <figure class="project-diagram">
+                <img src="../assets/projects/stm32-capteurs/architecture.svg" width="880" height="332"
+                    loading="lazy" decoding="async"
+                    alt="Les capteurs de température et d’humidité, de mouvement, de distance et de tension sont reliés à la carte d’acquisition. Les deux cartes STM32 échangent par UART. La carte de contrôle commande les LED et calcule la consigne PWM du servomoteur.">
+                <figcaption><a href="../assets/projects/stm32-capteurs/architecture.svg">Voir le schéma en grand</a></figcaption>
+            </figure>
+        </section>
+
+        <section class="project-section" aria-labelledby="fonctionnement">
+            <h2 id="fonctionnement">Fonctionnement du système</h2>
+            <div class="project-module-grid">
+                <div>
+                    <h3>Acquisition des données</h3>
+                    <p>
+                        Mesure de la température, de l’humidité, de la distance, de l’accélération et de la
+                        tension à l’aide de différents capteurs et périphériques du STM32.
+                    </p>
+                </div>
+                <div>
+                    <h3>Programmation bare metal</h3>
+                    <p>
+                        Gestion des périphériques, des timers et des interruptions en langage C,
+                        sans système d’exploitation.
+                    </p>
+                </div>
+                <div>
+                    <h3>Communication embarquée</h3>
+                    <p>
+                        Stockage temporaire et transmission des mesures entre les deux cartes via UART,
+                        selon un principe de requête-réponse.
+                    </p>
+                </div>
+                <div>
+                    <h3>Traitement et commande</h3>
+                    <p>
+                        Exploitation des mesures pour la signalisation par LED et le calcul d’une consigne
+                        de servomoteur.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section class="project-section" aria-labelledby="validation">
+            <h2 id="validation">Validation et résultats</h2>
+            <p>
+                Les essais ont permis de vérifier l’acquisition des mesures et leur transmission entre
+                les deux microcontrôleurs.
+            </p>
+
+            <div class="project-gallery">
+                <figure class="project-gallery-wide">
+                    <img src="../assets/projects/stm32-capteurs/uart-echange.png" width="227" height="114"
+                        loading="lazy" decoding="async"
+                        alt="Relevé de distance, de température, d’humidité, de tension et d’accélération reçu par la carte de contrôle">
+                    <figcaption>
+                        <strong>Mesures reçues par la carte de contrôle.</strong>
+                        <a href="../assets/projects/stm32-capteurs/uart-echange.png">Voir le relevé en grand</a>
+                    </figcaption>
+                </figure>
+                <figure class="project-gallery-wide">
+                    <img src="../assets/projects/stm32-capteurs/essai-dht22.png" width="241" height="12"
+                        loading="lazy" decoding="async"
+                        alt="Relevé du DHT22 affichant une température de 19,3 °C et une humidité de 56,5 %">
+                    <figcaption>
+                        <strong>Température et humidité lors d’un essai séparé du DHT22.</strong>
+                        <a href="../assets/projects/stm32-capteurs/essai-dht22.png">Voir le relevé DHT22 en grand</a>
+                    </figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <section class="project-section" aria-labelledby="competences">
+            <h2 id="competences">Compétences techniques</h2>
+            <p>
+                Développement embarqué en C sur STM32, programmation bare metal, intégration de capteurs,
+                communication UART et I²C, acquisition ADC, gestion des timers et interruptions,
+                commande PWM et débogage série.
+            </p>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p>© 2026 Hary Tahiana ANDRIATORAKA</p>
+    </footer>
+</body>
+
+</html>

@@ -96,32 +96,32 @@
             <div class="skills-grid">
                 <article class="card">
                     <h3>Logiciel embarqué</h3>
-                    <p>Développement et intégration de modules en C, C++ et Python sous Linux embarqué.</p>
+                    <p>Développement et intégration de logiciels en C, C++ et Python sous Linux embarqué.</p>
                 </article>
 
                 <article class="card">
                     <h3>Robotique et ROS 2</h3>
-                    <p>Développement de nœuds, publication sur des topics, messages personnalisés et visualisation des données.</p>
+                    <p>Développement et intégration de modules logiciels pour les systèmes robotiques.</p>
                 </article>
 
                 <article class="card">
                     <h3>IA embarquée et vision</h3>
-                    <p>Détection et suivi d’objets, vision stéréo et inférence embarquée avec YOLO et TensorRT.</p>
+                    <p>Détection et suivi d’objets, vision stéréo et optimisation de modèles d’intelligence artificielle sur systèmes embarqués.</p>
                 </article>
 
                 <article class="card">
                     <h3>Microcontrôleurs et RTOS</h3>
-                    <p>Travaux universitaires sur STM32 et FreeRTOS. Gestion des tâches, files de messages et synchronisation par mutex.</p>
+                    <p>Programmation STM32, acquisition de capteurs, gestion des périphériques et développement d’applications temps réel.</p>
                 </article>
 
                 <article class="card">
                     <h3>FPGA et conception numérique</h3>
-                    <p>Conception RTL en VHDL, machines à états, simulation et synthèse sous Vivado sur FPGA Artix-7.</p>
+                    <p>Conception, simulation et validation de circuits numériques en VHDL sur FPGA.</p>
                 </article>
 
                 <article class="card">
                     <h3>Intégration et validation</h3>
-                    <p>Intégration de capteurs et de modules logiciels, essais sur cible et vérification des résultats.</p>
+                    <p>Intégration matérielle et logicielle, débogage, essais sur cible et vérification des résultats.</p>
                 </article>
             </div>
         </section>
@@ -137,27 +137,27 @@
                     <h3>Perception stéréo embarquée</h3>
                     <p class="project-card-category">Alternance · Lab-STICC</p>
                     <p>
-                        Pour Handivoile, association des objets entre les vues gauche et droite d’une caméra stéréo,
-                        puis estimation de leur distance par triangulation.
+                        Développement d’un système de perception embarqué permettant de détecter des objets
+                        et d’estimer leur distance en environnement maritime.
                     </p>
                     <div class="project-tags">
                         <span>ROS 2</span>
                         <span>C++</span>
                         <span>Jetson</span>
-                        <span>TensorRT</span>
+                        <span>Vision stéréo</span>
                     </div>
                 </article>
 
                 <article class="project-card">
-                    <h3>Pipeline DeepStream / TensorRT</h3>
+                    <h3>Traitement vidéo et IA embarquée</h3>
                     <p class="project-card-category">Alternance · Lab-STICC</p>
                     <p>
-                        Volet vidéo de Handivoile sur NVIDIA Jetson. Le pipeline détecte et suit les objets,
-                        puis transmet les données à ROS 2. Les essais ont été menés sur des enregistrements stéréo.
+                        Intégration et optimisation d’un système de traitement vidéo pour la détection et
+                        le suivi d’objets sur une plateforme embarquée.
                     </p>
                     <div class="project-tags">
                         <span>DeepStream</span>
-                        <span>GStreamer</span>
+                        <span>TensorRT</span>
                         <span>YOLO</span>
                         <span>Linux</span>
                     </div>
@@ -167,17 +167,14 @@
                     <h3>Stabilisateur 3 axes sur STM32 et FreeRTOS</h3>
                     <p class="project-card-category">Projet universitaire · 2024</p>
                     <p>
-                        Prototype de stabilisateur sur Nucleo STM32F411RE. Les tâches FreeRTOS lisent un MPU6050,
-                        estiment l’orientation et commandent trois servomoteurs par PWM. Les essais associent
-                        un relevé à l’oscilloscope et le suivi des angles dans STM32CubeMonitor.
+                        Réalisation d’un prototype de stabilisateur à trois axes associant acquisition
+                        de données, estimation de l’orientation et commande de servomoteurs.
                     </p>
                     <div class="project-tags">
                         <span>STM32</span>
                         <span>FreeRTOS</span>
                         <span>C</span>
-                        <span>I²C</span>
                         <span>PWM</span>
-                        <span>UART</span>
                     </div>
                     <a class="project-card-link" href="projects/stm32-freertos.html" aria-label="Découvrir le stabilisateur 3 axes sur STM32 et FreeRTOS">Découvrir le projet <span aria-hidden="true">→</span></a>
                 </article>
@@ -189,18 +186,14 @@
                     <h3>Jeu Pong sur FPGA</h3>
                     <p class="project-card-category">Projet universitaire · 2025</p>
                     <p>
-                        Réalisation d’un jeu Pong à deux joueurs en VHDL sur une carte Basys 3. Développement
-                        du contrôleur VGA, de la logique de jeu, de la gestion des collisions et de l’affichage
-                        des scores. Synthèse sous Vivado et validation sur carte.
+                        Conception d’un jeu Pong à deux joueurs en VHDL, intégrant la logique de jeu,
+                        l’affichage vidéo et la gestion des scores sur FPGA.
                     </p>
                     <div class="project-tags">
                         <span>VHDL</span>
                         <span>FPGA</span>
-                        <span>RTL</span>
-                        <span>FSM</span>
                         <span>Vivado</span>
                         <span>VGA</span>
-                        <span>Artix-7</span>
                     </div>
                     <a class="project-card-link" href="projects/pong-fpga.html">Découvrir le projet <span aria-hidden="true">→</span></a>
                 </article>
@@ -209,21 +202,32 @@
                     <h3>Accélération du filtre Canny sur SoC</h3>
                     <p class="project-card-category">Projet universitaire · 2025</p>
                     <p>
-                        Étude et accélération matérielle d’un algorithme de détection de contours sur une carte
-                        Kria KV260. Comparaison des performances sur processeur ARM Cortex-A53 et FPGA,
-                        optimisation par HLS et intégration de l’accélérateur via AXI DMA.
+                        Optimisation d’un algorithme de détection de contours et étude de son accélération
+                        matérielle sur une architecture associant processeur et FPGA.
                     </p>
                     <div class="project-tags">
                         <span>C/C++</span>
                         <span>SoC</span>
                         <span>FPGA</span>
                         <span>HLS</span>
-                        <span>AXI</span>
-                        <span>DMA</span>
-                        <span>Vivado</span>
-                        <span>Vitis</span>
                     </div>
                     <a class="project-card-link" href="projects/canny-soc.html" aria-label="Découvrir le projet Canny sur SoC">Découvrir le projet <span aria-hidden="true">→</span></a>
+                </article>
+
+                <article class="project-card">
+                    <h3>Acquisition et contrôle multi-capteurs sur STM32</h3>
+                    <p class="project-card-category">Projet universitaire · 2025</p>
+                    <p>
+                        Réalisation d’un système embarqué sur deux microcontrôleurs permettant de collecter,
+                        transmettre et exploiter les mesures de différents capteurs.
+                    </p>
+                    <div class="project-tags">
+                        <span>STM32</span>
+                        <span>C</span>
+                        <span>Bare metal</span>
+                        <span>UART</span>
+                    </div>
+                    <a class="project-card-link" href="projects/stm32-capteurs.html" aria-label="Découvrir le système distribué d’acquisition et de contrôle sur STM32">Découvrir le projet <span aria-hidden="true">→</span></a>
                 </article>
             </div>
         </section>
