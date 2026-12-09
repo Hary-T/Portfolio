@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="332" viewBox="0 0 880 332" role="img" aria-labelledby="titre description">
+  <title id="titre">Architecture du système multi-capteurs à deux STM32</title>
+  <desc id="description">Un DHT22 mesure la température et l’humidité, un MPU6050 peut mesurer l’accélération et la vitesse angulaire, un HC-SR04 mesure la distance et un potentiomètre fournit une tension. Les capteurs sont reliés à la carte d’acquisition, reliée à la carte de contrôle par UART bidirectionnel. La carte de contrôle commande les LED de signalisation et calcule une consigne PWM pour le servomoteur.</desc>
+  <defs>
+    <marker id="arrow-data" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0 0 10 5 0 10Z" fill="#0f766e"/>
+    </marker>
+    <marker id="arrow-control" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0 0 10 5 0 10Z" fill="#1d4ed8"/>
+    </marker>
+  </defs>
+  <style>
+    text { font-family: system-ui, sans-serif; fill: #0f172a; }
+    .card { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.5; }
+    .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.5; }
+    .title { font-size: 16px; font-weight: 700; text-anchor: middle; }
+    .subtitle { font-size: 14px; fill: #475569; text-anchor: middle; }
+    .label { font-size: 15px; font-weight: 700; text-anchor: middle; }
+    .data, .control { fill: none; stroke-width: 2.5; stroke-linejoin: round; }
+    .data { stroke: #0f766e; }
+    .control { stroke: #1d4ed8; stroke-dasharray: 6 4; }
+  </style>
+  <rect width="880" height="332" fill="#fff"/>
+
+  <path class="data" d="M184 54H224V153H237" marker-end="url(#arrow-data)"/>
+  <path class="data" d="M184 134H209V171H237" marker-end="url(#arrow-data)"/>
+  <path class="data" d="M184 214H209V189H237" marker-end="url(#arrow-data)"/>
+  <path class="data" d="M184 294H224V207H237" marker-end="url(#arrow-data)"/>
+  <path class="data" d="M400 174H486" marker-start="url(#arrow-data)" marker-end="url(#arrow-data)"/>
+  <text class="label" x="443" y="158">UART</text>
+  <path class="control" d="M649 153H670V144H696" marker-end="url(#arrow-control)"/>
+  <path class="control" d="M649 201H670V221H696" marker-end="url(#arrow-control)"/>
+
+  <rect class="box" x="20" y="20" width="164" height="68" rx="11"/>
+  <text class="title" x="102" y="41">Température</text>
+  <text class="title" x="102" y="60">et humidité</text>
+  <text class="subtitle" x="102" y="78">DHT22 · GPIO</text>
+  <rect class="box" x="20" y="100" width="164" height="68" rx="11"/>
+  <text class="title" x="102" y="121">Accélération et</text>
+  <text class="title" x="102" y="140">vitesse angulaire</text>
+  <text class="subtitle" x="102" y="158">MPU6050 · I²C</text>
+  <rect class="box" x="20" y="186" width="164" height="56" rx="11"/>
+  <text class="title" x="102" y="210">Mesure de distance</text>
+  <text class="subtitle" x="102" y="231">HC-SR04</text>
+  <rect class="box" x="20" y="266" width="164" height="56" rx="11"/>
+  <text class="title" x="102" y="290">Mesure de tension</text>
+  <text class="subtitle" x="102" y="311">Potentiomètre · ADC</text>
+
+  <rect class="card" x="237" y="131" width="160" height="89" rx="16"/>
+  <text class="title" x="317" y="172">Carte d’acquisition</text>
+  <text class="subtitle" x="317" y="195">STM32</text>
+  <rect class="card" x="489" y="131" width="160" height="89" rx="16"/>
+  <text class="title" x="569" y="172">Carte de contrôle</text>
+  <text class="subtitle" x="569" y="195">STM32</text>
+
+  <rect class="box" x="696" y="116" width="164" height="56" rx="11"/>
+  <text class="title" x="778" y="140">Signalisation</text>
+  <text class="subtitle" x="778" y="160">LED · GPIO</text>
+  <rect class="box" x="696" y="193" width="164" height="56" rx="11"/>
+  <text class="title" x="778" y="217">Servomoteur</text>
+  <text class="subtitle" x="778" y="237">Consigne PWM calculée</text>
+</svg>
