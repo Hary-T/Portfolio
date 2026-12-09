@@ -49,3 +49,7 @@ Pour le consulter localement, ouvrir `index.html` dans un navigateur ou lancer L
 - [LinkedIn](https://www.linkedin.com/in/hary-tahiana-andriatoraka-58a31a172/)
 - [GitHub](https://github.com/Hary-T)
 - [Portfolio](https://hary-t.github.io/Portfolio/)
+
+---
+
+© 2026 Hary Tahiana ANDRIATORAKA.
